@@ -50,6 +50,20 @@ import { GetCategoryDetailController } from "./controllers/category/GetCategoryD
 import { UpdateCategoryController } from "./controllers/category/UpdateCategoryController";
 import { DeleteCategoryController } from "./controllers/category/DeleteCategoryController";
 
+// Product imports
+import {
+  createProductSchema,
+  updateProductSchema,
+  getProductSchema,
+  deleteProductSchema,
+  listProductsSchema,
+} from "./schemas/productSchema";
+import { CreateProductController } from "./controllers/product/CreateProductController";
+import { ListProductsController } from "./controllers/product/ListProductsController";
+import { GetProductDetailController } from "./controllers/product/GetProductDetailController";
+import { UpdateProductController } from "./controllers/product/UpdateProductController";
+import { DeleteProductController } from "./controllers/product/DeleteProductController";
+
 const router = Router();
 
 // User routes
@@ -190,6 +204,47 @@ router.delete(
   isAdmin,
   validateSchema(deleteCategorySchema),
   new DeleteCategoryController().handle,
+);
+
+// Product routes
+router.post(
+  "/products",
+  isAuthenticated,
+  isAdmin,
+  validateSchema(createProductSchema),
+  new CreateProductController().handle,
+);
+
+router.get(
+  "/products",
+  isAuthenticated,
+  isAdmin,
+  validateSchema(listProductsSchema),
+  new ListProductsController().handle,
+);
+
+router.get(
+  "/products/:id",
+  isAuthenticated,
+  isAdmin,
+  validateSchema(getProductSchema),
+  new GetProductDetailController().handle,
+);
+
+router.put(
+  "/products/:id",
+  isAuthenticated,
+  isAdmin,
+  validateSchema(updateProductSchema),
+  new UpdateProductController().handle,
+);
+
+router.delete(
+  "/products/:id",
+  isAuthenticated,
+  isAdmin,
+  validateSchema(deleteProductSchema),
+  new DeleteProductController().handle,
 );
 
 export { router };

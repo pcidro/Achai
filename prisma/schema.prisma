@@ -81,7 +81,7 @@ model Product {
   description String?
   barcode     String?
   imageUrl    String?
-  price       Decimal  @db.Decimal(10,2)
+  price      Int
 
   supermarketId String
   supermarket   Supermarket @relation(fields: [supermarketId], references: [id], onDelete: Cascade)
