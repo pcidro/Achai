@@ -5,9 +5,29 @@ import { router } from "./routes";
 import type { NextFunction, Request, Response } from "express";
 
 const app = express();
+
+const allowedOrigins = [
+  "http://localhost:3000",
+  process.env.FRONTEND_URL || "",
+];
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Não permitido pelo CORS"));
+      }
+    },
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  }),
+);
+
 app.use(express.json());
-app.use(cors());
 app.use(router);
+
 app.use((error: Error, _req: Request, res: Response, _next: NextFunction) => {
   if (error instanceof Error) {
     return res.status(400).json({
@@ -21,4 +41,4 @@ app.use((error: Error, _req: Request, res: Response, _next: NextFunction) => {
 
 const PORT = process.env.PORT || 3333;
 
-app.listen(PORT, () => console.log("Servidor:http://localhost:3333/"));
+app.listen(PORT, () => console.log(`Servidor: http://localhost:${PORT}`));

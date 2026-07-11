@@ -63,6 +63,7 @@ import { ListProductsController } from "./controllers/product/ListProductsContro
 import { GetProductDetailController } from "./controllers/product/GetProductDetailController";
 import { UpdateProductController } from "./controllers/product/UpdateProductController";
 import { DeleteProductController } from "./controllers/product/DeleteProductController";
+import { ListPublicProductsController } from "./controllers/product/ListPublicProductsController";
 
 const router = Router();
 
@@ -245,6 +246,12 @@ router.delete(
   isAdmin,
   validateSchema(deleteProductSchema),
   new DeleteProductController().handle,
+);
+
+// Public routes — no authentication required (customer-facing frontend)
+router.get(
+  "/public/products",
+  new ListPublicProductsController().handle,
 );
 
 export { router };
