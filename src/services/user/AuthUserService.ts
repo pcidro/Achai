@@ -30,6 +30,8 @@ export class AuthUserService {
       {
         name: user.name,
         email: user.email,
+        role: user.role,
+        supermarketId: user.supermarketId,
       },
       process.env.JWT_SECRET as string,
       { subject: user.id, expiresIn: "30d" },
@@ -39,7 +41,9 @@ export class AuthUserService {
       name: user.name,
       email: user.email,
       role: user.role,
+      supermarketId: user.supermarketId,
       token,
     };
   }
 }
+

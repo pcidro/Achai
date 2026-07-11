@@ -16,5 +16,8 @@ export const createUserSchema = z.object({
         message: "A senha deve conter pelo menos uma letra minúscula",
       })
       .regex(/[0-9]/, { message: "A senha deve conter pelo menos um número" }),
+    role: z.enum(["SUPER_ADMIN", "ADMIN", "STAFF"]).optional(),
+    supermarketId: z.uuid({ error: "ID de supermercado inválido" }).optional(),
   }),
 });
+
